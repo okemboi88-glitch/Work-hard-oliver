@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oliver Kemboi — The Mindset</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .poster {
+    width: 420px;
+    min-height: 700px;
+    background: linear-gradient(160deg, #0d1b2a 0%, #0a0a0a 40%, #1a0a00 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 48px 40px;
+    border: 1px solid rgba(255,165,0,0.15);
+  }
+
+  /* Background decoration */
+  .poster::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,140,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .poster::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,100,200,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Diagonal accent line */
+  .accent-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ff8c00, #ffd700, transparent);
+  }
+
+  .flag-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    opacity: 0.7;
+  }
+
+  .flag-text {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #ffd700;
+    text-transform: uppercase;
+  }
+
+  .flag-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,215,0,0.4), transparent);
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .headline span {
+    color: #ff8c00;
+    display: block;
+  }
+
+  .subheadline {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    margin-top: 12px;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #ff8c00, #ffd700);
+    margin-bottom: 36px;
+  }
+
+  .pillar {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .pillar:nth-child(1) { animation-delay: 0.1s; }
+  .pillar:nth-child(2) { animation-delay: 0.2s; }
+  .pillar:nth-child(3) { animation-delay: 0.3s; }
+  .pillar:nth-child(4) { animation-delay: 0.4s; }
+  .pillar:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pillar-number {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ff8c00;
+    letter-spacing: 2px;
+    padding-top: 2px;
+    min-width: 24px;
+  }
+
+  .pillar-content {}
+
+  .pillar-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .pillar-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+
+  .big-quote {
+    border-left: 3px solid #ff8c00;
+    padding: 20px 20px;
+    margin: 36px 0;
+    background: rgba(255,140,0,0.05);
+  }
+
+  .big-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #fff;
+    line-height: 1.5;
+  }
+
+  .big-quote span {
+    color: #ff8c00;
+  }
+
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .origin {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+
+  .destination {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,140,0,0.6);
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  .arrow-path {
+    font-size: 16px;
+    color: rgba(255,140,0,0.4);
+    align-self: center;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="accent-line"></div>
+
+  <div class="flag-row">
+    <span class="flag-text">🇰🇪 Kenya → Australia 🇦🇺</span>
+    <div class="flag-line"></div>
+  </div>
+
+  <div class="name">Oliver Kibiwot Kemboi</div>
+  <div class="headline">THE<span>MINDSET</span></div>
+  <div class="subheadline">Civil Engineer · Self Made · 2026–2030</div>
+
+  <div class="divider"></div>
+
+  <div class="pillar">
+    <div class="pillar-number">01</div>
+    <div class="pillar-content">
+      <div class="pillar-title">I Am Not Going to Enjoy</div>
+      <div class="pillar-desc">I am going to build. Every day in Australia is an investment, not a holiday.</div>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-number">02</div>
+    <div class="pillar-content">
+      <div class="pillar-title">Every Shift Pays a Fee</div>
+      <div class="pillar-desc">Part time work is not extra — it is the engine. No excuses, no shortcuts.</div>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-number">03</div>
+    <div class="pillar-content">
+      <div class="pillar-title">Grades Open Doors</div>
+      <div class="pillar-desc">Distinctions at ACVET lead to Bachelor's. One good result at a time.</div>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-number">04</div>
+    <div class="pillar-content">
+      <div class="pillar-title">Sacrifice Now, Freedom Later</div>
+      <div class="pillar-desc">While others spend, I save. While others rest, I study. The gap compounds.</div>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-number">05</div>
+    <div class="pillar-content">
+      <div class="pillar-title">I Fund My Own Future</div>
+      <div class="pillar-desc">A person who pays their own fees values them the most. That is my power.</div>
+    </div>
+  </div>
+
+  <div class="big-quote">
+    <p>"From <span>Ndalat</span> to Licensed Civil Engineer — built on faith, discipline, and <span>purpose.</span>"</p>
+  </div>
+
+  <div class="bottom-row">
+    <div class="origin">Ndalat, Nandi<br>Kenya</div>
+    <div class="arrow-path">— ✈️ —</div>
+    <div class="destination">Melbourne<br>Australia</div>
+  </div>
+</div>
+</body>
+</html>
